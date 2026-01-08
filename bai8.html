@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Bài 8: Website Bán Laptop</title>
+    <style>
+        /* Reset CSS cơ bản */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: sans-serif; }
+
+        /* HEADER & NAV */
+        header { background-color: #ff0000; padding: 0; text-align: center; }
+        header img { width: 100%; height: auto; display: block; max-height: 300px; object-fit: cover; }
+        
+        nav { background-color: #333; overflow: hidden; }
+        
+        nav a { 
+            float: left; 
+            display: block; 
+            color: white; 
+            text-align: center; 
+            padding: 14px 35px; 
+            text-decoration: none; 
+            border-right: 1px solid #444;
+        }
+        
+        nav a:hover { background-color: #ddd; color: black; }
+
+        /* CONTAINER CHÍNH */
+        .container { display: flex; padding: 20px; min-height: 500px; }
+
+        /* SIDEBAR */
+        .sidebar { width: 25%; padding-right: 20px; border-right: 1px solid #ccc; }
+        
+        .sidebar h3 { 
+            background-color: #004d99; 
+            color: white; 
+            padding: 10px; 
+            margin-bottom: 15px; 
+            font-size: 16px;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .sidebar ul { 
+            list-style-type: square; 
+            padding-left: 20px;      
+            color: #003366;          
+            font-weight: bold;
+        }
+        .sidebar > ul > li { margin-bottom: 10px; }
+
+        .sidebar ul ul {
+            list-style-type: circle; 
+            padding-left: 20px;      
+            margin-top: 5px;
+            color: #555;             
+            font-weight: normal;     
+        }
+        .sidebar ul ul li { margin-bottom: 5px; }
+
+        .sidebar a { text-decoration: none; color: inherit; }
+        .sidebar a:hover { color: #ff0000; text-decoration: underline; }
+
+        /* MAIN CONTENT */
+        .main-content { width: 75%; padding-left: 20px; }
+        
+        .promo-banner {
+            width: 100%;        
+            height: auto;       
+            margin-bottom: 20px;
+            border-radius: 5px; 
+            display: block;
+        }
+
+        .section-title { background-color: #0066cc; color: white; padding: 10px; margin-bottom: 20px; margin-top: 20px; }
+        .section-title:first-child { margin-top: 0; }
+        
+        .product-list { display: flex; flex-wrap: wrap; gap: 20px; }
+        
+        .product-item { 
+            width: 30%; 
+            border: 1px solid #ddd; 
+            padding: 15px; 
+            text-align: center; 
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .product-item img.prod-img { width: 100%; height: auto; margin-bottom: 10px; }
+        .price { color: red; font-weight: bold; margin: 5px 0; }
+        .star-rating { width: 80px !important; margin-bottom: 10px; }
+
+        .btn-buy { 
+            background-color: orange; 
+            color: white; 
+            border: none; 
+            padding: 8px 15px; 
+            cursor: pointer; 
+            border-radius: 4px;
+            margin-top: auto; 
+        }
+        .btn-buy:hover { background-color: darkorange; }
+
+        /* --- CSS FOOTER CẬP NHẬT --- */
+        footer { 
+            background-color: white; 
+            margin-top: 20px; 
+            padding: 0;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: center; /* 1. Canh giữa chữ LIÊN HỆ */
+            align-items: center;
+            position: relative;      /* 2. Tạo mốc tọa độ để chỉnh chữ THÔNG TIN */
+            padding: 10px 20px;
+            color: #002b5c;
+            font-weight: bold;
+            font-size: 14px;
+            text-transform: uppercase;
+        }
+
+        /* Chỉnh chữ THÔNG TIN dính sang trái */
+        .footer-content div:first-child {
+            position: absolute;      /* Tách khỏi dòng chảy bình thường */
+            left: 20px;              /* Neo sát lề trái */
+        }
+
+        .footer-bar {
+            background-color: #003399; 
+            height: 15px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <img src="Lab_05/images/banner2.png" alt="Banner Laptop Khuyến Mãi">
+    </header>
+
+    <nav>
+        <a href="#">Trang chủ</a>
+        <a href="#">Giới thiệu</a>
+        <a href="#">Sản phẩm</a>
+        <a href="#">Dịch vụ</a>
+        <a href="#">Liên hệ</a>
+    </nav>
+
+    <div class="container">
+        <aside class="sidebar">
+            <h3>DANH MỤC SẢN PHẨM</h3>
+            <ul>
+                <li><a href="#">ASUS</a>
+                    <ul>
+                        <li><a href="#">Vivobook</a></li>
+                        <li><a href="#">Zenbook</a></li>
+                        <li><a href="#">Gaming</a></li>
+                    </ul>
+                </li>
+                <li><a href="#">DELL</a>
+                    <ul>
+                        <li><a href="#">Vostro</a></li>
+                        <li><a href="#">Inspiron</a></li>
+                        <li><a href="#">XPS</a></li>
+                    </ul>
+                </li>
+                <li><a href="#">APPLE</a>
+                    <ul>
+                        <li><a href="#">Macbook Pro</a></li>
+                        <li><a href="#">Macbook Air</a></li>
+                        <li><a href="#">Macbook</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            
+            <img class="promo-banner" src="Lab_05/images/slide2.jpg" alt="Quảng cáo Laptop Gaming">
+
+            <h2 class="section-title">SẢN PHẨM NỔI BẬT</h2>
+            <div class="product-list">
+                <div class="product-item">
+                    <img class="prod-img" src="Lab_05/images/1.jpg" alt="Laptop 1">
+                    <h4>Acer Predator 112</h4>
+                    <p class="price">45,000,000 VND</p>
+                    <img class="star-rating" src="Lab_05/images/sao.png" alt="5 sao">
+                    <button class="btn-buy">Mua hàng</button>
+                </div>
+                <div class="product-item">
+                    <img class="prod-img" src="Lab_05/images/2.jpg" alt="Laptop 2">
+                    <h4>Asus Vivobook 331</h4>
+                    <p class="price">12,000,000 VND</p>
+                    <img class="star-rating" src="Lab_05/images/sao.png" alt="5 sao">
+                    <button class="btn-buy">Mua hàng</button>
+                </div>
+                <div class="product-item">
+                    <img class="prod-img" src="Lab_05/images/3.jpg" alt="Laptop 3">
+                    <h4>Dell Latitude 221</h4>
+                    <p class="price">17,000,000 VND</p>
+                    <img class="star-rating" src="Lab_05/images/sao.png" alt="5 sao">
+                    <button class="btn-buy">Mua hàng</button>
+                </div>
+            </div>
+
+            <h2 class="section-title">SẢN PHẨM BÁN CHẠY</h2>
+            <div class="product-list">
+                <div class="product-item">
+                    <img class="prod-img" src="Lab_05/images/4.jpg" alt="Laptop 4">
+                    <h4>Macbook Pro M1</h4>
+                    <p class="price">30,000,000 VND</p>
+                    <img class="star-rating" src="Lab_05/images/sao.png" alt="5 sao">
+                    <button class="btn-buy">Mua hàng</button>
+                </div>
+                <div class="product-item">
+                    <img class="prod-img" src="Lab_05/images/5.jpg" alt="Laptop 5">
+                    <h4>HP Envy 13</h4>
+                    <p class="price">21,000,000 VND</p>
+                    <img class="star-rating" src="Lab_05/images/sao.png" alt="5 sao">
+                    <button class="btn-buy">Mua hàng</button>
+                </div>
+                <div class="product-item">
+                    <img class="prod-img" src="Lab_05/images/6.jpg" alt="Laptop 6">
+                    <h4>Lenovo ThinkPad X1</h4>
+                    <p class="price">35,000,000 VND</p>
+                    <img class="star-rating" src="Lab_05/images/sao.png" alt="5 sao">
+                    <button class="btn-buy">Mua hàng</button>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div>THÔNG TIN</div>
+            
+            <div>LIÊN HỆ</div>
+        </div>
+        <div class="footer-bar"></div>
+    </footer>
+
+</body>
+</html>
